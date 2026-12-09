@@ -28,6 +28,19 @@ BIZ = {
     "zip": "01970",
     "price": "135",
 }
+# Google tag: Analytics (Witch City Broom Co. property) and Google Ads.
+# Real build only, so preview visits stay out of the data.
+GA_ID = "G-RCQT00X7GH"
+ADS_ID = "AW-18546458034"
+TAGS = "" if PREVIEW else f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{GA_ID}');
+gtag('config', '{ADS_ID}');
+</script>
+"""
 REVIEWS = json.load(open(os.path.join(ROOT, "src", "reviews.json"), encoding="utf-8"))
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 
@@ -210,7 +223,7 @@ def render(page):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">
+{TAGS}<script type="application/ld+json">
 {schema(page, body)}
 </script>
 </head>

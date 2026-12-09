@@ -42,9 +42,11 @@ These appear on the pages as written. Change them in `src/pages/` and rebuild.
   `src/reviews.json`; add or remove there and rebuild. Once the workshop has
   its own Google Business Profile, swap the write a review links on
   `/reviews/` for that profile's link.
-- Google Analytics and the Google Ads tag: add the tag snippet to the head in
-  `build.py` once the property exists. Add fareharbor.com to the cross domain
-  list in Analytics so bookings credit the ad click.
+- Google Analytics and the Google Ads tag: in the head via `build.py` (real
+  build only, added 2026-12-09). Analytics G-RCQT00X7GH is the Witch City Broom
+  Co. property, Ads is AW-18546458034. The Analytics cross domain list needs
+  witchcitybroomworkshops.com and fareharbor.com. After launch, make a test
+  booking on desktop and on a phone and confirm the source in Analytics.
 
 ## Besom copy, revised 2026-11-13
 
