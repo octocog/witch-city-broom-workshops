@@ -22,7 +22,6 @@ BIZ = {
     "name": "Witch City Broom Workshops",
     "phone": "+1-978-815-0013",
     "phone_display": "(978) 815-0013",
-    "email": "hello@witchcitybroomworkshops.com",
     "street": "32 Derby Square",
     "city": "Salem",
     "region": "MA",
@@ -81,7 +80,7 @@ PAGES = [
     dict(slug="journal/rainy-day-salem", nav=None, title="A Rainy Day in Salem: What to Do Indoors",
          desc="Ten indoor things to do in Salem when the weather turns, from museums to a broom you make yourself.", parent="journal", article=True),
     dict(slug="contact", nav="Contact", title="Contact the Workshop",
-         desc="Phone, email and address for Witch City Broom Workshops at 32 Derby Square, Salem, plus a short form for anything that is not a booking.", parent=""),
+         desc="Phone and address for Witch City Broom Workshops at 32 Derby Square, Salem, for anything that is not a booking.", parent=""),
     dict(slug="cancellation-policy", nav=None, title="Cancellation Policy", desc="How to change or cancel a broom workshop booking and what refunds apply.", parent="visit"),
     dict(slug="accessibility", nav=None, title="Accessibility", desc="How the workshop and this website work for everyone, and how to tell us when something gets in the way.", parent="visit"),
     dict(slug="privacy", nav=None, title="Privacy", desc="What this website collects, what the booking system collects, and how to reach us about your data.", parent=""),
@@ -122,7 +121,7 @@ def schema(page, body):
         "@type": "LocalBusiness", "@id": SITE_URL + "/#business",
         "name": BIZ["name"], "url": SITE_URL + "/",
         "image": SITE_URL + "/images/og.png", "logo": SITE_URL + "/images/logo-blue.png",
-        "telephone": BIZ["phone"], "email": BIZ["email"],
+        "telephone": BIZ["phone"],
         "address": {"@type": "PostalAddress", "streetAddress": BIZ["street"], "addressLocality": BIZ["city"],
                     "addressRegion": BIZ["region"], "postalCode": BIZ["zip"], "addressCountry": "US"},
         "priceRange": "$$",
@@ -180,7 +179,7 @@ def render(page):
     og_type = "article" if page.get("article") else "website"
     body = body.replace("{{BREADCRUMB}}", breadcrumb_html(page)).replace("{{BOOK_URL}}", BOOK_URL).replace("{{GIFT_URL}}", GIFT_URL)
     body = body.replace("{{REVIEWS_HOME}}", reviews_home()).replace("{{REVIEWS_ALL}}", reviews_all())
-    body = body.replace("{{PHONE}}", BIZ["phone_display"]).replace("{{PHONE_TEL}}", BIZ["phone"]).replace("{{EMAIL}}", BIZ["email"])
+    body = body.replace("{{PHONE}}", BIZ["phone_display"]).replace("{{PHONE_TEL}}", BIZ["phone"])
     return f"""<!doctype html>
 <html lang="en">
 <head>

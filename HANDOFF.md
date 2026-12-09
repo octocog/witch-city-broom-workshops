@@ -27,14 +27,12 @@ These appear on the pages as written. Change them in `src/pages/` and rebuild.
   wheelchair space on a day's notice, restroom on the same floor, large print
   step cards. Written from the mock, not from a site visit.
 - Phone number. The site uses the Broom Co. shop line, (978) 815-0013.
-- Email address hello@witchcitybroomworkshops.com does not exist yet.
+- No email address and no forms on the site (removed 2026-12-09). The phone is the only contact route.
 
 ## Accounts and connections
 
 - Domain: witchcitybroomworkshops.com is assumed throughout. Register it, point
   DNS at GitHub Pages, add the `CNAME` file, set the custom domain in the repo.
-- Formspree: create two forms and replace `REPLACE_WITH_FORM_ID` in
-  `src/pages/private-groups.html` and `src/pages/contact.html`.
 - FareHarbor gift cards: the link on `/gift-cards/` assumes gift cards are
   switched on for the Walking Tours company. Confirm the URL in the FareHarbor
   dashboard.

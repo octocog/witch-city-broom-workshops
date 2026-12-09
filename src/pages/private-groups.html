@@ -23,24 +23,7 @@
 <section class="section section-tint" aria-labelledby="inq-h">
   <div class="wrap">
     <h2 id="inq-h">Ask about a date</h2>
-    <p class="intro">Tell us when and how many. We answer within one business day and hold the date for a week while you gather the group. Or call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a>.</p>
-    <form class="form" action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <div class="row">
-        <div><label for="pg-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="pg-name" name="name" type="text" autocomplete="name" required aria-required="true"></div>
-        <div><label for="pg-email">Email <span class="req" aria-hidden="true">*</span></label><input id="pg-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
-      </div>
-      <div class="row">
-        <div><label for="pg-phone">Phone</label><input id="pg-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div><label for="pg-size">Group size <span class="req" aria-hidden="true">*</span></label><input id="pg-size" name="group_size" type="number" min="7" max="60" inputmode="numeric" required aria-required="true"></div>
-      </div>
-      <div class="row">
-        <div><label for="pg-date">Preferred date</label><p class="hint" id="pg-date-hint">A second choice helps.</p><input id="pg-date" name="preferred_date" type="text" aria-describedby="pg-date-hint" placeholder="Sat, Mar 14, evening"></div>
-        <div><label for="pg-occ">Occasion</label><select id="pg-occ" name="occasion"><option value="">Choose one</option><option>Bachelorette or bachelor</option><option>Birthday or anniversary</option><option>Team outing</option><option>School or youth group</option><option>Shower</option><option>Something else</option></select></div>
-      </div>
-      <div><label for="pg-msg">Anything else</label><textarea id="pg-msg" name="message"></textarea></div>
-      <p class="hint">Fields marked <span class="req">*</span> are required.</p>
-      <button class="btn btn-gold" type="submit">Send the request</button>
-    </form>
+    <p class="intro">Call with your date, a second choice if you have one, and how many makers. We hold the date for a week while you gather the group.</p>
+    <div class="btn-row"><a class="btn btn-gold" href="tel:{{PHONE_TEL}}">Call {{PHONE}}</a></div>
   </div>
 </section>
