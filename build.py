@@ -20,8 +20,8 @@ TODAY = datetime.date.today().isoformat()
 
 BIZ = {
     "name": "Witch City Broom Workshops",
-    "phone": "+1-978-815-0013",
-    "phone_display": "(978) 815-0013",
+    "phone": "+1-781-608-6986",
+    "phone_display": "(781) 608-6986",
     "street": "32 Derby Square",
     "city": "Salem",
     "region": "MA",

@@ -26,7 +26,7 @@ These appear on the pages as written. Change them in `src/pages/` and rebuild.
 - Step free entrance, bench height 30 inches, lower work surface and
   wheelchair space on a day's notice, restroom on the same floor, large print
   step cards. Written from the mock, not from a site visit.
-- Phone number. The site uses the Broom Co. shop line, (978) 815-0013.
+- Phone number. The site uses (781) 608-6986 (changed from the Broom Co. shop line on 2026-12-14, per Dan).
 - No email address and no forms on the site (removed 2026-12-09). The phone is the only contact route.
 
 ## Accounts and connections
