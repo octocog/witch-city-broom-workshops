@@ -22,6 +22,8 @@ BIZ = {
     "name": "Witch City Broom Workshops",
     "phone": "+1-978-306-6666",
     "phone_display": "(978) 306-6666",
+    "phone2": "+1-781-608-6986",
+    "phone2_display": "(781) 608-6986",
     "street": "32 Derby Square",
     "city": "Salem",
     "region": "MA",
@@ -134,7 +136,7 @@ def schema(page, body):
         "@type": "LocalBusiness", "@id": SITE_URL + "/#business",
         "name": BIZ["name"], "url": SITE_URL + "/",
         "image": SITE_URL + "/images/og.png", "logo": SITE_URL + "/images/logo-blue.png",
-        "telephone": BIZ["phone"],
+        "telephone": [BIZ["phone"], BIZ["phone2"]],
         "address": {"@type": "PostalAddress", "streetAddress": BIZ["street"], "addressLocality": BIZ["city"],
                     "addressRegion": BIZ["region"], "postalCode": BIZ["zip"], "addressCountry": "US"},
         "priceRange": "$$",
@@ -192,6 +194,9 @@ def render(page):
     og_type = "article" if page.get("article") else "website"
     body = body.replace("{{BREADCRUMB}}", breadcrumb_html(page)).replace("{{BOOK_URL}}", BOOK_URL).replace("{{GIFT_URL}}", GIFT_URL)
     body = body.replace("{{REVIEWS_HOME}}", reviews_home()).replace("{{REVIEWS_ALL}}", reviews_all())
+    both = f'<a href="tel:{BIZ["phone"]}">{BIZ["phone_display"]}</a> or <a href="tel:{BIZ["phone2"]}">{BIZ["phone2_display"]}</a>'
+    body = body.replace('<a href="tel:{{PHONE_TEL}}">{{PHONE}}</a>', both)
+    body = body.replace('<a class="btn btn-gold" href="tel:{{PHONE_TEL}}">Call {{PHONE}}</a>', f'<a class="btn btn-gold" href="tel:{BIZ["phone"]}">Call {BIZ["phone_display"]}</a><a class="btn btn-gold" href="tel:{BIZ["phone2"]}">Call {BIZ["phone2_display"]}</a>')
     body = body.replace("{{PHONE}}", BIZ["phone_display"]).replace("{{PHONE_TEL}}", BIZ["phone"])
     return f"""<!doctype html>
 <html lang="en">
@@ -264,7 +269,7 @@ def render(page):
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
-    <p style="margin:0">{BIZ["name"]}, {BIZ["street"]}, {BIZ["city"]} {BIZ["region"]} {BIZ["zip"]}. <a href="tel:{BIZ["phone"]}">{BIZ["phone_display"]}</a></p>
+    <p style="margin:0">{BIZ["name"]}, {BIZ["street"]}, {BIZ["city"]} {BIZ["region"]} {BIZ["zip"]}. <a href="tel:{BIZ["phone"]}">{BIZ["phone_display"]}</a> or <a href="tel:{BIZ["phone2"]}">{BIZ["phone2_display"]}</a></p>
     <p style="margin:0;flex-basis:100%">Designed and maintained by <a href="https://octocog.com" target="_blank" rel="noopener noreferrer">OctoCog Marketing &amp; Design</a></p>
   </div>
 </footer>
@@ -299,7 +304,7 @@ def main():
         lines.append(f"- [{p['title']}]({url(p['slug'])}): {p['desc']}")
     lines += ["", "## Facts", "",
               f"- Address: {BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}",
-              f"- Phone: {BIZ['phone_display']}", f"- Price: ${BIZ['price']} per person", "- Length: 90 minutes", "- Shipping: flat rate shipping home is available for each finished broom", "- All ages welcome; each maker may bring a guest to watch free of charge",
+              f"- Phone: {BIZ['phone_display']} or {BIZ['phone2_display']}", f"- Price: ${BIZ['price']} per person", "- Length: 90 minutes", "- Shipping: flat rate shipping home is available for each finished broom", "- All ages welcome; each maker may bring a guest to watch free of charge",
               f"- Book: {BOOK_URL}"]
     write(os.path.join(ROOT, "llms.txt"), "\n".join(lines) + "\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").close()

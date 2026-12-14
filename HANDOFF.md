@@ -26,7 +26,7 @@ These appear on the pages as written. Change them in `src/pages/` and rebuild.
 - Step free entrance, bench height 30 inches, lower work surface and
   wheelchair space on a day's notice, restroom on the same floor, large print
   step cards. Written from the mock, not from a site visit.
-- Phone number. The site uses (978) 306-6666 (set 2026-12-14 per Dan; same number as Witch City Walking Tours).
+- Phone numbers. The site lists both (978) 306-6666 and (781) 608-6986 for now (Beth's request, 2026-12-14). Both are set in BIZ at the top of build.py; to drop one later, remove phone2 and the lines that use it.
 - No email address and no forms on the site (removed 2026-12-09). The phone is the only contact route.
 
 ## Accounts and connections
